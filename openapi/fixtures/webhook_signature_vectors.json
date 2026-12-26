@@ -1,0 +1,36 @@
+{
+  "description": "Shared webhook signature vectors (specs/19 \u00a78 and \u00a711, specs/26 \u00a78): the server signer (cm_events.webhook_signing) and every SDK verifier must agree on them. `secrets` lists the active secrets, current first; `body` is the exact signed UTF-8 text.",
+  "vectors": [
+    {
+      "name": "single_secret",
+      "secrets": [
+        "whsec_test"
+      ],
+      "timestamp": 1700000000,
+      "body": "{\"a\":1}",
+      "x_cm_signature": "t=1700000000,v1=38877139021993b830af32feea6e18a8da83eb2f6e49ee50bd9e4cf4ca4d3789",
+      "x_webhook_signature": "51426af50a41dd7ff2cd3f116594734766d4018d15d6fb07169aee5d2959adf5"
+    },
+    {
+      "name": "rotation",
+      "secrets": [
+        "whsec_current",
+        "whsec_test"
+      ],
+      "timestamp": 1700000000,
+      "body": "{\"a\":1}",
+      "x_cm_signature": "t=1700000000,v1=d3a25254f5378c7aa0e5aa62f4786278c25c28ae466c4ed0307e7f0a2118131d,v1=38877139021993b830af32feea6e18a8da83eb2f6e49ee50bd9e4cf4ca4d3789",
+      "x_webhook_signature": "54f4edf71c6c1e77fda2f6339b7c90913c7814f4a6e929f544ceb053da9d3dbb"
+    },
+    {
+      "name": "call_object",
+      "secrets": [
+        "whsec_test"
+      ],
+      "timestamp": 1700000123,
+      "body": "{\"call_id\":\"0193c5d2-7a41-7c3e-9b1f-2d8e4a6c0f13\",\"status\":\"completed\"}",
+      "x_cm_signature": "t=1700000123,v1=2960a62af2162615828bb624d03c09576aaa279d1a4025d99405d3db10701cde",
+      "x_webhook_signature": "64c4232944c411f620cd5a119f24513ffe5137becf7193123ca88c44b9f38038"
+    }
+  ]
+}

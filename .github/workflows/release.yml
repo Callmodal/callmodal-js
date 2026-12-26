@@ -1,0 +1,111 @@
+# Manual release of `@callmodal/sdk` or `@callmodal/react` to npm. Started only by hand (Actions -> release -> Run
+# workflow). `dry_run` is on by default: everything runs except the upload. There is no registry token: npm trusts
+# this workflow file through OIDC (trusted publishing) and attaches provenance, and only the publish job, which runs
+# no repository code, holds `id-token: write`. One-time setup on npm, per package, once its first version exists:
+#   npm trust github <package> --file release.yml --repo Callmodal/callmodal-js --env npm --allow-publish
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Package to release
+        type: choice
+        options: [typescript, react]
+        required: true
+      version:
+        description: Version to release; must equal the version in the package manifest
+        type: string
+        required: true
+      dry_run:
+        description: Build, test and check only; upload nothing
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ inputs.package }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and test the package
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: sdks/${{ inputs.package }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Requested version matches the manifest
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          declared="$(node -p "require('./package.json').version")"
+          if [[ "$VERSION" == 0.0.0 || "$VERSION" != "$declared" ]]; then
+            echo "::error::requested ${VERSION}, package.json says ${declared} (0.0.0 is the unreleased version)"
+            exit 1
+          fi
+      - name: A real publish runs from main
+        if: ${{ !inputs.dry_run && github.ref != 'refs/heads/main' }}
+        run: |
+          echo "::error::publish from main, not ${GITHUB_REF}"
+          exit 1
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Lint, typecheck and test
+        run: |
+          pnpm run lint
+          pnpm run typecheck
+          pnpm run test
+      - name: Build the package tarball
+        run: |
+          pnpm run build
+          cp ../../LICENSE LICENSE
+          mkdir -p "$GITHUB_WORKSPACE/dist"
+          pnpm pack --pack-destination "$GITHUB_WORKSPACE/dist"
+      - name: Publish dry run
+        run: npm publish "$GITHUB_WORKSPACE"/dist/*.tgz --dry-run --access public
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/*.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish to npm
+    needs: build
+    if: ${{ !inputs.dry_run }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: dist
+          path: dist
+      - uses: actions/setup-node@v7
+        with:
+          # npm trusted publishing needs Node >= 22.14 and npm >= 11.5.1
+          node-version: "22"
+          registry-url: https://registry.npmjs.org
+      - name: Install an npm that supports trusted publishing
+        run: npm install --global npm@^11.5.1
+      - name: Publish with provenance (trusted publishing)
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          # A prerelease (1.0.0-rc.1) must not become `latest`.
+          tag=latest
+          if [[ "$VERSION" == *-* ]]; then tag=next; fi
+          npm publish ./dist/*.tgz --provenance --access public --tag "$tag"
