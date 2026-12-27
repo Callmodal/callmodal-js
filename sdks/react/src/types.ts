@@ -1,5 +1,5 @@
 /**
- * The part of the web widget's public API (`window.CallModalWidget`, specs/22 §4) this package drives. The widget
+ * The part of the web widget's public API (`window.CallModalWidget`) this package drives. The widget
  * script is loaded at run time, so its API is described here instead of imported.
  */
 
@@ -43,7 +43,7 @@ export interface WidgetEvents {
 
 export type WidgetEventName = keyof WidgetEvents;
 
-/** What you know about the visitor. Only a signed `user_token` proves an identity (specs/22 §5.3). */
+/** What you know about the visitor. Only a signed `user_token` proves an identity. */
 export interface IdentifyData {
   name?: string;
   email?: string;

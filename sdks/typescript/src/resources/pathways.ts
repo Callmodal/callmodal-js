@@ -1,4 +1,4 @@
-/** `client.pathways` (tag Pathways): Conversational Pathways, their chat tester, runs, and sub-namespaces (specs/08). */
+/** `client.pathways` (tag Pathways): Conversational Pathways, their chat tester, runs, and sub-namespaces. */
 import { defineOperations } from "../core/operations.js";
 import type { RequestOptions } from "../core/request.js";
 import type { Transport } from "../core/transport.js";

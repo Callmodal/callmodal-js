@@ -1,6 +1,6 @@
 /**
  * `client.sms` (tag SMS): outbound messages, agent conversations with human takeover, 10DLC brands and campaigns,
- * toll-free verifications, and WhatsApp (specs/21).
+ * toll-free verifications, and WhatsApp.
  */
 import { defineOperations } from "../core/operations.js";
 import type { PagePromise } from "../core/pagination.js";

@@ -1,5 +1,5 @@
 /**
- * The live transcript of a voice conversation. The widget reports it with its `caption` event (specs/22 §4), whose
+ * The live transcript of a voice conversation. The widget reports it with its `caption` event, whose
  * lines `withLine` puts together.
  *
  * FALLBACK, for widget builds older than that event only: such a widget still shows the finished lines of both sides

@@ -1,4 +1,4 @@
-/** `client.personas` (tag Personas): reusable agent personas with versions (specs/07). */
+/** `client.personas` (tag Personas): reusable agent personas with versions. */
 import { defineOperations } from "../core/operations.js";
 import type { PagePromise } from "../core/pagination.js";
 import type { RequestOptions } from "../core/request.js";

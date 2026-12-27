@@ -1,4 +1,4 @@
-/** `client.tools` (tag Tools): custom HTTP tools agents can call mid-conversation (specs/10). */
+/** `client.tools` (tag Tools): custom HTTP tools agents can call mid-conversation. */
 import { defineOperations } from "../core/operations.js";
 import type { RequestOptions } from "../core/request.js";
 import { APIResource, pathOf } from "./base.js";

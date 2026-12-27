@@ -1,6 +1,6 @@
 /**
  * `client.compliance` (tag Compliance): the org's do-not-call list under `client.compliance.dnc` — entries, checks,
- * CSV import and export (specs/23).
+ * CSV import and export.
  */
 import { textFormData, toFormFile, type FileInput } from "../core/files.js";
 import { defineOperations } from "../core/operations.js";

@@ -1,8 +1,12 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.1 (unreleased)
 
-First release of `@callmodal/react`, React components and hooks for the CallModal web widget (specs/22 §4).
+- Project links point to the public repository, `github.com/Callmodal/callmodal-js`.
+
+## 0.1.0 (2026-12-26)
+
+First release of `@callmodal/react`, React components and hooks for the CallModal web widget.
 
 - `<CallModalProvider>`: loads the widget script once (Subresource Integrity and CSP nonce supported), starts the
   widget eagerly or on demand, follows the signed visitor token, and removes the widget when it unmounts. An API key

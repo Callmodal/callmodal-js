@@ -63,7 +63,7 @@ describe("operation registry", () => {
   });
 });
 
-describe("coverage contract (specs/26 §8)", () => {
+describe("coverage contract", () => {
   const sdkOperations = (): Map<string, string> =>
     new Map([...registeredOperations()].filter(([id]) => !id.startsWith("test_")));
 

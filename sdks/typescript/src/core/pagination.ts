@@ -1,5 +1,5 @@
 /**
- * Cursor pages of envelope list endpoints (specs/31 §2): `{data: [...], errors: null, pagination: {next_cursor,
+ * Cursor pages of envelope list endpoints: `{data: [...], errors: null, pagination: {next_cursor,
  * has_more}}`. Iterating a page yields every item of it and of each following page, re-requesting with
  * `cursor = next_cursor` and the other query parameters unchanged.
  */

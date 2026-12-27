@@ -1,5 +1,5 @@
 /**
- * Webhook signature verification (specs/19 §8, specs/26 §3) with Web Crypto HMAC-SHA256, so it runs in Node ≥ 20,
+ * Webhook signature verification with Web Crypto HMAC-SHA256, so it runs in Node ≥ 20,
  * browsers, Deno, Bun, and edge runtimes. Web Crypto is asynchronous, so both helpers return promises.
  *
  * `X-CM-Signature: t=<unix>,v1=<hex HMAC-SHA256(secret, "<t>." + raw body)>[,v1=...]` carries one `v1` per active

@@ -1,6 +1,6 @@
 {
   "name": "@callmodal/react",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "React components and hooks for the CallModal web widget: browser voice calls and chat with your CallModal agent",
   "keywords": [
     "callmodal",

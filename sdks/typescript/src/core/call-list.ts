@@ -1,5 +1,5 @@
 /**
- * The legacy call list `GET /v1/calls` (Decision P18-T02b item 5): `{calls, next_cursor, total_count}` instead of
+ * The legacy call list `GET /v1/calls`: `{calls, next_cursor, total_count}` instead of
  * the envelope page. `await` gives the first page (with `total_count`); `for await` yields every call of every page,
  * re-sending the filters with `cursor = next_cursor` until the cursor is empty or a page has no calls. `limit` is the
  * page size.

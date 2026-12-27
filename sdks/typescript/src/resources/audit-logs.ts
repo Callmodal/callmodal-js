@@ -1,4 +1,4 @@
-/** `client.auditLogs` (tag Audit Logs): the org's audit trail, newest first (specs/04 §9). */
+/** `client.auditLogs` (tag Audit Logs): the org's audit trail, newest first. */
 import { defineOperations } from "../core/operations.js";
 import type { PagePromise } from "../core/pagination.js";
 import type { RequestOptions } from "../core/request.js";

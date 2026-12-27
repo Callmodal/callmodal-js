@@ -82,6 +82,9 @@ export function App() {
 The widget's launcher is on the page whenever the widget is loaded, and its panel opens when a call starts: it shows
 the visitor the privacy notice and the call's status.
 
+Next: the [React SDK guide](https://docs.callmodal.com/sdks/react/), the [examples](#examples) and the reference
+below.
+
 ## `<CallModalProvider>`
 
 | Prop          | Default                         | Meaning                                                               |
@@ -178,5 +181,6 @@ never throw: read `error` or use `onError`.
 
 ## Examples
 
-`examples/nextjs-app-router` (a call panel, a server-signed visitor token and a CSP nonce) and `examples/vite` (a chat
-interface) in the source repository.
+- [`examples/nextjs-app-router`](https://github.com/Callmodal/callmodal-js/tree/main/sdks/react/examples/nextjs-app-router):
+  a call panel, a server-signed visitor token and a CSP nonce.
+- [`examples/vite`](https://github.com/Callmodal/callmodal-js/tree/main/sdks/react/examples/vite): a chat interface.

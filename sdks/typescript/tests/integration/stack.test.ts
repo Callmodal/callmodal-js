@@ -1,5 +1,5 @@
 /**
- * The SDK against a running stack (specs/26 §8, Decision P18-T03d): one benign call per resource family on a fresh
+ * The SDK against a running stack: one benign call per resource family on a fresh
  * org on plan `scale` (citations need it), create→delete where a call creates something, and the typed error of a missing resource. Driven by
  * `tests_e2e/test_sdk_typescript.py`, which seeds the org and passes its URL and key in the environment.
  */

@@ -1,6 +1,6 @@
 /**
  * `client.webhooks` (tag Webhooks): webhook endpoints under `client.webhooks.endpoints`, deliveries under
- * `client.webhooks.deliveries`, the signing secret, event types, and the org event stream (specs/19). The signature
+ * `client.webhooks.deliveries`, the signing secret, event types, and the org event stream. The signature
  * helpers live in the top-level `webhooks` export, not here.
  */
 import { defineOperations } from "../core/operations.js";
@@ -11,7 +11,7 @@ import type { components } from "../schema.js";
 import { APIResource, pathOf, type StreamOptions } from "./base.js";
 import type { JsonBody, JsonResult, QueryParams } from "./types.js";
 
-/** One org event: the specs/19 §7 envelope, as webhook endpoints receive it. */
+/** One org event: the event envelope, as webhook endpoints receive it. */
 export type OrgEvent = components["schemas"]["EnvelopeEventWebhook"];
 export type WebhookEndpointView = components["schemas"]["WebhookEndpointView"];
 export type WebhookDeliveryView = components["schemas"]["WebhookDeliveryView"];

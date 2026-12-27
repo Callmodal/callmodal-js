@@ -1,6 +1,6 @@
 /**
- * Request descriptions shared by the transport and the resource classes (specs/26 §3, §2.2): query
- * and body encoding, and the envelope unwrap of specs/31 §1.
+ * Request descriptions shared by the transport and the resource classes: query
+ * and body encoding, and the unwrapping of response envelopes.
  */
 
 export type HttpMethod = "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
@@ -78,7 +78,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-/** `body.data` of an envelope response (specs/31 §1); any other body unchanged. */
+/** `body.data` of an envelope response; any other body unchanged. */
 export function unwrapEnvelope(body: unknown): unknown {
   if (isRecord(body) && "data" in body && Object.keys(body).every((k) => ENVELOPE_KEYS.has(k))) {
     return body.data;

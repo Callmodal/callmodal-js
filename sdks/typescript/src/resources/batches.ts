@@ -1,4 +1,4 @@
-/** `client.batches` (tag Batches): v1 and v2 batch campaigns, CSV uploads, and their calls and logs (specs/12). */
+/** `client.batches` (tag Batches): v1 and v2 batch campaigns, CSV uploads, and their calls and logs. */
 import { jsonFormData, toFormFile, type FileInput } from "../core/files.js";
 import { defineOperations } from "../core/operations.js";
 import type { RequestOptions } from "../core/request.js";

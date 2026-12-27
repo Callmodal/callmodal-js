@@ -1,6 +1,6 @@
 /**
  * `client.analytics` (tag Analytics): the dashboard reports over the org's calls — volume, latency, cost, outcomes,
- * evals, and pathway funnels (specs/24). Every report takes a `from`/`to` window plus its own filters.
+ * evals, and pathway funnels. Every report takes a `from`/`to` window plus its own filters.
  */
 import { defineOperations } from "../core/operations.js";
 import type { RequestOptions } from "../core/request.js";

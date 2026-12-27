@@ -1,4 +1,4 @@
-/** `client.accounts` (tag Accounts): the org's BYO Telnyx accounts and their encrypted key handles (specs/16 §7). */
+/** `client.accounts` (tag Accounts): the org's BYO Telnyx accounts and their encrypted key handles. */
 import { defineOperations } from "../core/operations.js";
 import type { RequestOptions } from "../core/request.js";
 import { APIResource } from "./base.js";

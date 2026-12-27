@@ -1,5 +1,5 @@
 /**
- * The HTTP transport behind every resource (specs/26 §3, §2.2): authentication headers, per-attempt timeouts, the
+ * The HTTP transport behind every resource: authentication headers, per-attempt timeouts, the
  * shared retry policy, the auto `Idempotency-Key` for POSTs, caller cancellation, and reading each response kind.
  */
 import { APIConnectionError, APITimeoutError, CallModalError, makeAPIError } from "../errors.js";

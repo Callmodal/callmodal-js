@@ -1,5 +1,5 @@
 /**
- * Operation registry for the coverage contract (specs/26 §8): each resource module declares, at module scope, which
+ * Operation registry for the coverage contract: each resource module declares, at module scope, which
  * public operationId each of its methods implements, as a dotted path from the client (`"calls.send"`). The contract
  * test compares the registry with the operationIds of `openapi/openapi.json` in both directions.
  */

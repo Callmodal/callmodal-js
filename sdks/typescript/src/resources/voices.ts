@@ -1,6 +1,6 @@
 /**
  * `client.voices` (tag Voices): the voice library, instant clones and their samples, per-voice settings, previews,
- * and text to speech (specs/15). Audio answers resolve to the raw bytes as an `ArrayBuffer`.
+ * and text to speech. Audio answers resolve to the raw bytes as an `ArrayBuffer`.
  */
 import { textFormData, toFormFiles, type FileInputs } from "../core/files.js";
 import { defineOperations } from "../core/operations.js";

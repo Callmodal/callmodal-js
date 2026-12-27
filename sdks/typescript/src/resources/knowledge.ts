@@ -1,6 +1,6 @@
 /**
  * `client.knowledge` (tag Knowledge): knowledge bases, their documents, retrieval and chat, plus the compat
- * `/v1/knowledgebases` vector stores under `client.knowledge.vectors` (specs/14).
+ * `/v1/knowledgebases` vector stores under `client.knowledge.vectors`.
  */
 import {
   textFormData,

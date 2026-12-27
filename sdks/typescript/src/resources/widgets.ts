@@ -1,6 +1,6 @@
 /**
  * `client.widgets` (tag Widgets): web chat and voice widgets, their threads with human handoff, and the visitor API
- * (`/widget/v1/*`) a site calls with a session token instead of an API key (specs/22).
+ * (`/widget/v1/*`) a site calls with a session token instead of an API key.
  */
 import { defineOperations } from "../core/operations.js";
 import type { PagePromise } from "../core/pagination.js";

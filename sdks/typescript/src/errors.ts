@@ -1,6 +1,6 @@
 /**
- * Error taxonomy shared with the Python SDK (specs/26 §2.2): every failure is a `CallModalError`; HTTP failures are
- * `APIError` subclasses chosen by status code. Both error body shapes from specs/31 §1 are parsed: the envelope body
+ * Error taxonomy shared with the Python SDK: every failure is a `CallModalError`; HTTP failures are
+ * `APIError` subclasses chosen by status code. Both error body shapes are parsed: the envelope body
  * `{data: null, errors: [...], request_id}` and the legacy body `{status: "error", message, errors: [...], request_id}`.
  */
 

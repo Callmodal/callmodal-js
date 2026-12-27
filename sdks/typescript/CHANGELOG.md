@@ -1,16 +1,20 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.1 (unreleased)
 
-First release of `@callmodal/sdk`, the TypeScript SDK (specs/26 §3).
+- The SDK covers all 340 operations of the public API; 0.1.0 covered 322. New: WhatsApp messages and SIP trunks.
+- Project links point to the public repository, `github.com/Callmodal/callmodal-js`.
+
+## 0.1.0 (2026-12-26)
+
+First release of `@callmodal/sdk`, the TypeScript SDK.
 
 - `CallModalClient`: API key and base URL from the environment, `orgId` for sub-accounts, per-request
   `timeout`, `signal`, `headers`, and `idempotencyKey`; an automatic `Idempotency-Key` on every POST; retries with
-  full-jitter exponential backoff and `Retry-After`; typed errors for every status of the error catalog
-  (specs/31).
+  full-jitter exponential backoff and `Retry-After`; typed errors for every status of the error catalog.
 - Request bodies, query parameters, and results typed from `openapi/openapi.json` (`JsonBody`, `QueryParams`,
   `JsonResult`, `PageItem`), with the main views exported by name.
-- Resources covering all 340 operations of the public API: calls, batches, pathways, personas, agents, tools,
+- Resources covering all 322 operations of the public API: calls, batches, pathways, personas, agents, tools,
   knowledge, voices, numbers, accounts, sms, widgets, memory, contacts, analysis, compliance, webhooks, billing,
   usage, analytics, org, apiKeys, auditLogs, health.
 - Cursor pages (`PagePromise` / `CursorPage`) to `await` or iterate with `for await`, and the compat call list.

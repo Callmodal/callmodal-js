@@ -1,9 +1,9 @@
 # @callmodal/sdk — the CallModal TypeScript SDK
 
-The official TypeScript and JavaScript client for the CallModal API. It covers all 340 operations of
-the public API, is typed from the OpenAPI document, ships ESM and CommonJS builds with type declarations, and runs
-on Node.js ≥ 20, browsers, Deno, Bun, and edge runtimes (it only needs `fetch`, Web Streams, and Web Crypto). It
-has no runtime dependencies.
+Place AI phone calls and manage agents, numbers, SMS and webhooks from TypeScript or JavaScript with the official
+client for the CallModal API. It covers all 340 operations of the public API, is typed from the OpenAPI document,
+ships ESM and CommonJS builds with type declarations, and runs on Node.js ≥ 20, browsers, Deno, Bun, and edge
+runtimes (it only needs `fetch`, Web Streams, and Web Crypto). It has no runtime dependencies.
 
 ## Install
 
@@ -46,9 +46,12 @@ const call = await client.calls.get(call_id);
 console.info(call.status, call.summary);
 ```
 
-Runnable scripts for the main flows (send a call, stream its live events, run a batch, test a pathway in chat,
-build and search a knowledge base, receive webhooks, paginate) are in the package's `examples/` folder in the
-source repository.
+Next:
+
+- [TypeScript SDK guide](https://docs.callmodal.com/sdks/typescript/)
+- [Runnable scripts](https://github.com/Callmodal/callmodal-js/tree/main/sdks/typescript/examples) for the main
+  flows: send a call, stream its live events, run a batch, test a pathway in chat, build and search a knowledge
+  base, receive webhooks, paginate.
 
 ## Client
 
@@ -463,19 +466,13 @@ The package follows semantic versioning, independently of the API version; the r
 
 ## Development
 
+In a checkout of [callmodal-js](https://github.com/Callmodal/callmodal-js), from its root:
+
 ```sh
-corepack pnpm --filter @callmodal/sdk run lint|typecheck|test|build
-corepack pnpm --filter @callmodal/sdk run gen:api       # after make openapi
-corepack pnpm --filter @callmodal/sdk run coverage:api  # SDK methods vs OpenAPI operations
+corepack enable
+pnpm install
+pnpm --filter @callmodal/sdk run lint
+pnpm --filter @callmodal/sdk run typecheck
+pnpm --filter @callmodal/sdk run test
+pnpm --filter @callmodal/sdk run build
 ```
-
-`tests/coverage.test.ts` proves every operationId of `openapi/openapi.json` is reachable from the client, and
-`scripts/api-coverage.mjs` prints the same comparison per tag (no build needed). The examples typecheck with
-the package (`tsconfig.json` maps `@callmodal/sdk` to `src/`); to run one, build first, then
-`node examples/send-call.ts +14155550123` (Node.js ≥ 22.18 runs TypeScript directly). The stack suite
-(`tests/integration/`) runs from `tests_e2e/test_sdk_typescript.py` against the compose stack.
-
-Releasing: add a changeset with every user-visible change (`corepack pnpm changeset`); `corepack pnpm changeset
-version` bumps `package.json` and this `CHANGELOG.md` (`VERSION` follows `package.json` automatically). Publishing
-runs in GitHub Actions only (`.github/workflows/release-sdks.yml`, manual dispatch, dry run by default) with npm
-trusted publishing and provenance; see `RELEASE_AUDIT.md` for the checklist.

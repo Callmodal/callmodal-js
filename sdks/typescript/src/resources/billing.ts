@@ -1,6 +1,6 @@
 /**
  * `client.billing` (tag Billing): balance, top-ups, auto-recharge, subscriptions, invoices, the ledger, plan limits,
- * the customer portal, and credit transfers to sub-accounts (specs/22). Method names are the operationIds minus
+ * the customer portal, and credit transfers to sub-accounts. Method names are the operationIds minus
  * `billing_`, in camelCase, as in the Python SDK.
  */
 import { defineOperations } from "../core/operations.js";

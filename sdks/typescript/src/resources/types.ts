@@ -1,5 +1,5 @@
 /**
- * Type helpers over the generated `operations` of `schema.d.ts` (specs/26 §3): every resource signature reads its
+ * Type helpers over the generated `operations` of `schema.d.ts`: every resource signature reads its
  * body, query, and result types from the OpenAPI document instead of hand-written copies, so a regenerated schema
  * retypes the SDK.
  */

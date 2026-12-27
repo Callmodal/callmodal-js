@@ -1,6 +1,6 @@
 /**
  * `client.agents` (tags Agents and Experiments): versioned agents, their version history, and A/B experiments
- * (`client.agents.experiments`) (specs/07).
+ * (`client.agents.experiments`).
  */
 import { defineOperations } from "../core/operations.js";
 import type { PagePromise } from "../core/pagination.js";

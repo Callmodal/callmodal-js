@@ -1,8 +1,7 @@
 /**
- * Multipart uploads (specs/26 §3, Decisions P18-T03b and P18-T03c): the accepted file inputs, content types guessed
+ * Multipart uploads: the accepted file inputs, content types guessed
  * from file names, and the two `FormData` encodings of the API — the batch CSV endpoints read every other field as a
- * JSON value (Decision P18-T02b item 7), the knowledge and voice uploads read plain text fields (Decision P18-T02c
- * item 4).
+ * JSON value, the knowledge and voice uploads read plain text fields.
  */
 
 /** Raw file content: bytes, a `Blob`/`File`, or text (for example CSV). */

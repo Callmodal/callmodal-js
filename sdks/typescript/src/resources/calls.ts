@@ -1,4 +1,4 @@
-/** `client.calls` (tag Calls): send, list, inspect, control and stream calls (specs/26 §2.2; specs/05, specs/19 §9). */
+/** `client.calls` (tag Calls): send, list, inspect, control and stream calls. */
 import { CallList, type CallListResponse } from "../core/call-list.js";
 import { defineOperations } from "../core/operations.js";
 import type { RequestOptions } from "../core/request.js";
@@ -11,7 +11,7 @@ export type CallObject = components["schemas"]["CallObject"];
 export type SendCallRequest = components["schemas"]["SendCallRequest"];
 export type SendCallResponse = components["schemas"]["SendCallResponse"];
 export type TranscriptResponse = components["schemas"]["TranscriptResponse"];
-/** One live call event: the specs/19 §5 `compat-live` body plus `type`, the SSE event name. */
+/** One live call event: the `compat-live` body plus `type`, the SSE event name. */
 export type CallLiveEvent = components["schemas"]["LiveEventWebhook"] & { type: string };
 export type TextTranscriptFormat = "text" | "srt" | "vtt";
 
@@ -99,7 +99,7 @@ export class CallsResource extends APIResource {
     );
   }
 
-  /** `GET /v1/calls/{call_id}`: the Call Object (specs/19 §3). */
+  /** `GET /v1/calls/{call_id}`: the Call Object. */
   get(callId: string, options?: RequestOptions): Promise<CallObject> {
     return this.httpGet(pathOf("/v1/calls/{call_id}", callId), undefined, options);
   }
@@ -191,7 +191,7 @@ export class CallsResource extends APIResource {
     );
   }
 
-  /** `GET /v1/calls/{call_id}/memory_changes`: the memory changes the call caused (specs/20). */
+  /** `GET /v1/calls/{call_id}/memory_changes`: the memory changes the call caused. */
   memoryChanges(
     callId: string,
     options?: RequestOptions,

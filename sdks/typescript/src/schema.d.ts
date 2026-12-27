@@ -2484,7 +2484,7 @@ export interface paths {
         };
         /**
          * Memory Context
-         * @description The prompt block a call would get (specs/20 §2.4), dates in the org's timezone.
+         * @description The prompt block a call would get, dates in the org's timezone.
          */
         get: operations["memory_context"];
         put?: never;
@@ -5146,7 +5146,7 @@ export interface paths {
         put?: never;
         /**
          * Webhooks Endpoints Create
-         * @description Add an endpoint that receives the org's events (envelope format, specs/19 §7).
+         * @description Add an endpoint that receives the org's events (envelope format).
          */
         post: operations["webhooks_endpoints_create"];
         delete?: never;
@@ -5208,7 +5208,7 @@ export interface paths {
         };
         /**
          * Webhooks Event Types List
-         * @description Every event type an endpoint can subscribe to (specs/19 §2), in catalog order.
+         * @description Every event type an endpoint can subscribe to, in catalog order.
          */
         get: operations["webhooks_event_types_list"];
         put?: never;
@@ -5800,7 +5800,7 @@ export interface components {
     schemas: {
         /**
          * AccountCreateRequest
-         * @description ``POST /v1/accounts`` body (specs/16 §7.2).
+         * @description ``POST /v1/accounts`` body.
          * @example {
          *       "label": "Prod Telnyx",
          *       "telnyx_api_key": "KEY_example",
@@ -5860,7 +5860,7 @@ export interface components {
         };
         /**
          * AccountDeleteRequest
-         * @description ``POST /v1/accounts/delete`` body (specs/16 §7.4).
+         * @description ``POST /v1/accounts/delete`` body.
          * @example {
          *       "encrypted_key": "tlx_0F3kQ9zR7bXcY2mN5pL8sT1vW4hJ6dG0a"
          *     }
@@ -6198,7 +6198,7 @@ export interface components {
             purpose?: string;
             /**
              * Requested Scopes
-             * @description Scopes the key should hold (specs/04 §2.3), excluding `*`, `billing:read`, `billing:write`, and `api_keys:write`.
+             * @description Scopes the key should hold, excluding `*`, `billing:read`, `billing:write`, and `api_keys:write`.
              */
             requested_scopes: string[];
         };
@@ -6333,7 +6333,7 @@ export interface components {
             branch?: components["schemas"]["BranchName"];
             /**
              * Call Settings
-             * @description Send Call defaults (specs/20 §4.1 names); request fields win.
+             * @description Send Call defaults; request fields win.
              */
             call_settings?: {
                 [key: string]: unknown;
@@ -6447,7 +6447,7 @@ export interface components {
         AllowedDomains: string[];
         /**
          * AnalysisSettings
-         * @description Post-call analysis switches (specs/18-post-call-analysis.md).
+         * @description Post-call analysis switches.
          */
         AnalysisSettings: {
             /**
@@ -6582,7 +6582,7 @@ export interface components {
             name: string;
             /**
              * Scopes
-             * @description Scopes of the new key (specs/04 §2.3); each must be one the caller holds. A list containing "*" is stored as ["*"].
+             * @description Scopes of the new key; each must be one the caller holds. A list containing "*" is stored as ["*"].
              */
             scopes?: string[];
         };
@@ -6878,7 +6878,7 @@ export interface components {
         AuditLogView: {
             /**
              * Action
-             * @description One of the actions of specs/04 §13, e.g. `api_key.create`.
+             * @description One of the audited actions, e.g. `api_key.create`.
              */
             action: string;
             /**
@@ -6949,7 +6949,7 @@ export interface components {
         };
         /**
          * AutoRechargeView
-         * @description The org's auto-recharge settings (specs/24 §7).
+         * @description The org's auto-recharge settings.
          * @example {
          *       "amount": "50.000000",
          *       "enabled": true,
@@ -7290,7 +7290,7 @@ export interface components {
         };
         /**
          * BatchCreateRequest
-         * @description The `POST /v2/batches/create` body (§2). Items stay raw objects; :func:`check_items` validates them.
+         * @description The `POST /v2/batches/create` body. Items stay raw objects; :func:`check_items` validates them.
          * @example {
          *       "call_objects": [
          *         {
@@ -7376,7 +7376,7 @@ export interface components {
             schedule?: components["schemas"]["BatchSchedule"] | null;
             /**
              * Status Webhook
-             * @description Batch phase webhooks (specs/19 §6).
+             * @description Batch phase webhooks.
              * @default null
              */
             status_webhook?: string | null;
@@ -7389,7 +7389,7 @@ export interface components {
         };
         /**
          * BatchCreateResponse
-         * @description The created batch (§2 step 6).
+         * @description The created batch.
          * @example {
          *       "batch_id": "0193a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b",
          *       "calls_total": 1200,
@@ -7469,7 +7469,7 @@ export interface components {
         };
         /**
          * BatchCsvPreviewResponse
-         * @description What `POST /v2/batches/csv/preview` read (§2.1).
+         * @description What `POST /v2/batches/csv/preview` read.
          * @example {
          *       "call_objects": [
          *         {
@@ -7719,7 +7719,7 @@ export interface components {
         };
         /**
          * BatchSchedule
-         * @description When and how fast a batch dials (§3); stored in `batches.schedule`.
+         * @description When and how fast a batch dials; stored in `batches.schedule`.
          */
         BatchSchedule: {
             /**
@@ -7786,7 +7786,7 @@ export interface components {
         };
         /**
          * BatchStatusWebhook
-         * @description One batch phase (specs/19 §6): sent to the batch's `status_webhook` for `batch.created`,
+         * @description One batch phase: sent to the batch's `status_webhook` for `batch.created`,
          *     `batch.validating`, `batch.dispatching`, `batch.in_progress` and the terminal phase, in that order.
          * @example {
          *       "batch_id": "0193c5d4-3d4e-7f50-8b62-7c8d9e0f1a2b",
@@ -7855,7 +7855,7 @@ export interface components {
         };
         /**
          * BatchStopRequest
-         * @description The optional body of `POST /v2/batches/{batch_id}/stop` (§4.5); an empty body stops without hang-up.
+         * @description The optional body of `POST /v2/batches/{batch_id}/stop`; an empty body stops without hang-up.
          * @example {
          *       "hangup_active": true
          *     }
@@ -7870,7 +7870,7 @@ export interface components {
         };
         /**
          * BatchStopResponse
-         * @description The answer of a stop (§4.5).
+         * @description The answer of a stop.
          * @example {
          *       "batch_id": "0193a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b",
          *       "message": "Batch stopped.",
@@ -7977,7 +7977,7 @@ export interface components {
         };
         /**
          * BatchValidateResponse
-         * @description The dry-run report of `POST /v2/batches/validate` (§2.0).
+         * @description The dry-run report of `POST /v2/batches/validate`.
          * @example {
          *       "estimated_cost": 0.95,
          *       "normalized_preview": [
@@ -8035,7 +8035,7 @@ export interface components {
         };
         /**
          * BillingSettings
-         * @description Sub-account billing (specs/24 §9).
+         * @description Sub-account billing.
          */
         BillingSettings: {
             /**
@@ -8048,7 +8048,7 @@ export interface components {
         BranchName: string;
         /**
          * BrandRequest
-         * @description ``POST /v1/sms/10dlc/brands``: the brand registration fields (specs/21 §6).
+         * @description ``POST /v1/sms/10dlc/brands``: the brand registration fields.
          * @example {
          *       "city": "San Francisco",
          *       "company_name": "Acme Dental LLC",
@@ -8764,7 +8764,7 @@ export interface components {
             end_at: string | null;
             /**
              * End Reason
-             * @description Why the call ended (specs/05 §9); `null` while active.
+             * @description Why the call ended; `null` while active.
              */
             end_reason: string | null;
             /**
@@ -8997,7 +8997,7 @@ export interface components {
         };
         /**
          * CallObject
-         * @description The full Call Object (specs/19 §4): the list item plus transcripts, logs, variables, and results.
+         * @description The full Call Object: the list item plus transcripts, logs, variables, and results.
          * @example {
          *       "analysis": {
          *         "demo_booked": true
@@ -9173,7 +9173,7 @@ export interface components {
             end_at: string | null;
             /**
              * End Reason
-             * @description Why the call ended (specs/05 §9); `null` while active.
+             * @description Why the call ended; `null` while active.
              */
             end_reason: string | null;
             /**
@@ -9424,7 +9424,7 @@ export interface components {
         };
         /**
          * CampaignRequest
-         * @description ``POST /v1/sms/10dlc/campaigns`` (specs/21 §6).
+         * @description ``POST /v1/sms/10dlc/campaigns``.
          * @example {
          *       "brand_id": "0192f3a0-1111-7000-8000-000000000001",
          *       "description": "Appointment reminders and replies to patient questions.",
@@ -10181,7 +10181,7 @@ export interface components {
         CompatCallStatus: "completed" | "failed" | "no-answer" | "busy" | "canceled" | "in-progress" | "queued" | "scheduled";
         /**
          * ComplianceSettings
-         * @description Calling hours, DNC inheritance, and disclosure policies (specs/23-guardrails-and-compliance.md §2).
+         * @description Calling hours, DNC inheritance, and disclosure policies.
          */
         ComplianceSettings: {
             /**
@@ -10619,7 +10619,7 @@ export interface components {
         };
         /**
          * ConversationView
-         * @description The §9 Conversation object (without messages) with its newest message (``null`` without messages).
+         * @description The Conversation object (without messages) with its newest message (``null`` without messages).
          * @example {
          *       "agent_number": "+14155550100",
          *       "channel": "sms",
@@ -10926,7 +10926,7 @@ export interface components {
         CriterionType: "pass_fail" | "score_1_5" | "score_0_100";
         /**
          * CustomCodeConfig
-         * @description Custom Code node config (§3.2.8; runtime specs/13 §8, timeout default 1 000 ms, max 5 000).
+         * @description Custom Code node config.
          */
         CustomCodeConfig: {
             /**
@@ -10957,7 +10957,7 @@ export interface components {
         };
         /**
          * CustomComponent
-         * @description A component the engine may render with ``{"component": name, "props": {...}}`` (specs/22 §3).
+         * @description A component the engine may render with ``{"component": name, "props": {...}}``.
          */
         CustomComponent: {
             /** Name */
@@ -14449,7 +14449,7 @@ export interface components {
         };
         /**
          * DynamicDataSpec
-         * @description A pre-call (or per-turn) HTTP fetch whose extracted values become variables (specs/13 §7).
+         * @description A pre-call (or per-turn) HTTP fetch whose extracted values become variables.
          */
         DynamicDataSpec: {
             body?: components["schemas"]["JsonValue"];
@@ -14490,7 +14490,7 @@ export interface components {
         };
         /**
          * EdgeData
-         * @description Edge routing data (§3.2).
+         * @description Edge routing data.
          */
         EdgeData: {
             /**
@@ -14524,7 +14524,7 @@ export interface components {
         Email: string;
         /**
          * EndCallConfig
-         * @description End Call node config (§3.2.3).
+         * @description End Call node config.
          */
         EndCallConfig: {
             /**
@@ -14606,7 +14606,7 @@ export interface components {
         EnumValue: string;
         /**
          * EnvelopeEventWebhook
-         * @description The envelope (specs/19 §7) org webhook endpoints, SMS conversation and widget webhooks receive, and
+         * @description The envelope org webhook endpoints, SMS conversation and widget webhooks receive, and
          *     the per-call webhook when the org setting `webhook_format` is `envelope`.
          * @example {
          *       "call_id": "0193c5d2-7a41-7c3e-9b1f-2d8e4a6c0f13",
@@ -14645,7 +14645,7 @@ export interface components {
             created_at: string;
             /**
              * Data
-             * @description The Call Object for `call.completed`, the live event body for other call events, the batch status body for `batch.*` events, else the event's own `data` (specs/19 §2).
+             * @description The Call Object for `call.completed`, the live event body for other call events, the batch status body for `batch.*` events, else the event's own `data`.
              */
             data: components["schemas"]["CallObject"] | components["schemas"]["LiveEventWebhook"] | components["schemas"]["BatchStatusWebhook"] | {
                 [key: string]: components["schemas"]["JsonValue"];
@@ -14660,7 +14660,7 @@ export interface components {
              * Format: uuid
              */
             org_id: string;
-            /** @description The event type (specs/19 §2). */
+            /** @description The event type. */
             type: components["schemas"]["EventType"];
         };
         /**
@@ -15723,7 +15723,7 @@ export interface components {
         ExternalId: string;
         /**
          * ExtractVar
-         * @description A variable the engine extracts from the conversation at a node (§5.3).
+         * @description A variable the engine extracts from the conversation at a node.
          */
         ExtractVar: {
             /**
@@ -16023,7 +16023,7 @@ export interface components {
         };
         /**
          * GuardRail
-         * @description One guard rail (specs/23 §1.1); `config` is kept as sent after `parse_rail_config` accepted it.
+         * @description One guard rail; `config` is kept as sent after `parse_rail_config` accepted it.
          */
         GuardRail: {
             action?: components["schemas"]["GuardRailAction"] | null;
@@ -16044,8 +16044,7 @@ export interface components {
         };
         /**
          * GuardRailAction
-         * @description What a triggered rail does (specs/23 §1.1); `none` (specs/05) and `log` (specs/23) both only record
-         *     (Decision P12-T06a).
+         * @description What a triggered rail does; `none` and `log` both only record.
          */
         GuardRailAction: {
             /** Node Id */
@@ -16065,7 +16064,7 @@ export interface components {
         };
         /**
          * GuardRailConfig
-         * @description A default guard rail (specs/23-guardrails-and-compliance.md §1.1); other keys are kept as sent.
+         * @description A default guard rail; other keys are kept as sent.
          */
         GuardRailConfig: {
             /**
@@ -16235,7 +16234,7 @@ export interface components {
             name?: string | null;
             /**
              * Nodes
-             * @description Every node; compat node type aliases are accepted (specs/11 §3.3).
+             * @description Every node; compat node type aliases are accepted.
              */
             nodes: {
                 [key: string]: components["schemas"]["JsonValue"];
@@ -16293,7 +16292,7 @@ export interface components {
         };
         /**
          * InboundDeleteRequest
-         * @description Detach one imported (or BYO-purchased) number from the platform (specs/16 §5.6).
+         * @description Detach one imported (or BYO-purchased) number from the platform.
          * @example {
          *       "encrypted_key": "tlx_3f9a1c2b7d4e8f60a1b2c3d4",
          *       "phone_number": "+14155550123"
@@ -16344,7 +16343,7 @@ export interface components {
         };
         /**
          * InboundInsertRequest
-         * @description Import numbers the customer owns in a BYO Telnyx account (specs/16 §5.6).
+         * @description Import numbers the customer owns in a BYO Telnyx account.
          * @example {
          *       "encrypted_key": "tlx_3f9a1c2b7d4e8f60a1b2c3d4",
          *       "numbers": [
@@ -16395,7 +16394,7 @@ export interface components {
         };
         /**
          * InboundLabelRequest
-         * @description Set or clear (``null``) a number's label (specs/16 §5.4).
+         * @description Set or clear (``null``) a number's label.
          * @example {
          *       "label": "Support line",
          *       "phone_number": "+14155550123"
@@ -16415,7 +16414,7 @@ export interface components {
         };
         /**
          * InboundLabelResponse
-         * @description The label was saved (specs/16 §5.4).
+         * @description The label was saved.
          * @example {
          *       "label": "Support line",
          *       "phone_number": "+14155550123",
@@ -16439,7 +16438,7 @@ export interface components {
         };
         /**
          * InboundListResponse
-         * @description The org's numbers (specs/16 §5.1).
+         * @description The org's numbers.
          * @example {
          *       "inbound_numbers": [
          *         {
@@ -16474,7 +16473,7 @@ export interface components {
         };
         /**
          * InboundNumberResponse
-         * @description One number, flattened into the envelope (specs/16 §5.2).
+         * @description One number, flattened into the envelope.
          * @example {
          *       "byo": false,
          *       "capabilities": [
@@ -16557,8 +16556,7 @@ export interface components {
         };
         /**
          * InboundNumberView
-         * @description One number: its columns plus every configuration key that was set, flattened (specs/16 §5.1,
-         *     Decision P10-T03a); the lifecycle status is ``number_status``.
+         * @description One number: its columns plus every configuration key that was set, flattened; the lifecycle status is ``number_status``.
          * @example {
          *       "byo": false,
          *       "capabilities": [
@@ -16634,7 +16632,7 @@ export interface components {
         };
         /**
          * InboundReleaseResponse
-         * @description The release started: the number is ``releasing`` until ``number.released`` fires (specs/16 §5.5).
+         * @description The release started: the number is ``releasing`` until ``number.released`` fires.
          * @example {
          *       "message": "Number release started.",
          *       "status": "success"
@@ -16655,8 +16653,7 @@ export interface components {
         };
         /**
          * InboundSmsRequest
-         * @description Attach or detach the number's SMS capability and merge its SMS configuration (specs/16 §5.7, Decision
-         *     2026-12-05 P16-T09a).
+         * @description Attach or detach the number's SMS capability and merge its SMS configuration.
          * @example {
          *       "enabled": true,
          *       "sms_config": {
@@ -16673,7 +16670,7 @@ export interface components {
             enabled: boolean;
             /**
              * Sms Config
-             * @description Any subset of SmsNumberConfig (specs/21 §3) merged at the top level (`null` clears a key); `enabled` here makes the agent answer inbound SMS. `ten_dlc_campaign_id` and `tollfree_verification` cannot be set.
+             * @description Any subset of SmsNumberConfig merged at the top level (`null` clears a key); `enabled` here makes the agent answer inbound SMS. `ten_dlc_campaign_id` and `tollfree_verification` cannot be set.
              */
             sms_config?: {
                 [key: string]: components["schemas"]["JsonValue"];
@@ -16737,7 +16734,7 @@ export interface components {
         };
         /**
          * InboundUpdateResponse
-         * @description The configuration was saved (specs/16 §5.3).
+         * @description The configuration was saved.
          * @example {
          *       "inbound": {
          *         "byo": false,
@@ -17511,7 +17508,7 @@ export interface components {
         };
         /**
          * KbChatRequest
-         * @description A question answered from one knowledge base (specs/14 §8); ``history`` holds at most 10 messages.
+         * @description A question answered from one knowledge base; ``history`` holds at most 10 messages.
          * @example {
          *       "history": [
          *         {
@@ -17562,8 +17559,7 @@ export interface components {
         /**
          * KbCrawlRequest
          * @description Web page documents added to ``kb_id`` or to a new knowledge base named ``name`` (else after the first
-         *     URL): exactly one of ``urls`` (those pages) or ``start_url`` (a same-site crawl from it, Decision
-         *     P08-T09c3); ``max_pages``, ``max_depth`` and the patterns belong to the ``start_url`` form.
+         *     URL): exactly one of ``urls`` (those pages) or ``start_url`` (a same-site crawl from it); ``max_pages``, ``max_depth`` and the patterns belong to the ``start_url`` form.
          * @example {
          *       "name": "Help center",
          *       "urls": [
@@ -17670,7 +17666,7 @@ export interface components {
         };
         /**
          * KbDocumentView
-         * @description A document of a knowledge base (specs/14 §2 ``KbDocument``).
+         * @description A document of a knowledge base.
          * @example {
          *       "created_at": "2026-11-09T09:30:00Z",
          *       "id": "0192f3a4-5b6c-7d8e-9f01-23456789abce",
@@ -17906,7 +17902,7 @@ export interface components {
         };
         /**
          * KnowledgeBaseView
-         * @description A knowledge base (specs/14 §2 ``KnowledgeBase``).
+         * @description A knowledge base.
          * @example {
          *       "chunk_count": 48,
          *       "created_at": "2026-11-09T09:30:00Z",
@@ -17957,8 +17953,7 @@ export interface components {
         };
         /**
          * LastMessageView
-         * @description The newest message of a thread (``created_at``, then ``id``), masked like message bodies
-         *     (Decision P17-T09b1).
+         * @description The newest message of a thread (``created_at``, then ``id``), masked like message bodies.
          */
         LastMessageView: {
             /** Body */
@@ -18196,7 +18191,7 @@ export interface components {
         };
         /**
          * LiveEventWebhook
-         * @description A live call event (specs/19 §5, format `compat-live`): sent to the per-call `webhook` for each event
+         * @description A live call event: sent to the per-call `webhook` for each event
          *     whose key is in the call's `webhook_events`, and as envelope `data` for call events.
          * @example {
          *       "call_id": "0193c5d2-7a41-7c3e-9b1f-2d8e4a6c0f13",
@@ -18222,7 +18217,7 @@ export interface components {
             call_id: string | null;
             /**
              * Category
-             * @description The call event category (specs/19 §2).
+             * @description The call event category.
              * @enum {string}
              */
             category: "queue" | "call" | "latency" | "webhook" | "tool" | "dynamic_data" | "route" | "extraction" | "guard_rail" | "transfer" | "voicemail" | "error" | "citations" | "evals" | "post_transfer_transcript" | "sms" | "memory" | "interrupt";
@@ -18233,7 +18228,7 @@ export interface components {
             created_at: string;
             /**
              * Data
-             * @description The event's data (specs/19 §2 lists the keys per type).
+             * @description The event's data.
              */
             data: {
                 [key: string]: components["schemas"]["JsonValue"];
@@ -18264,7 +18259,7 @@ export interface components {
         };
         /**
          * LlmSettings
-         * @description Per-org LLM override and dialogue limits (specs/10-llm-gateway.md).
+         * @description Per-org LLM override and dialogue limits.
          */
         LlmSettings: {
             /**
@@ -18406,7 +18401,7 @@ export interface components {
             org: components["schemas"]["OrgSummary"];
             /**
              * Permissions
-             * @description Held permissions (specs/04 §3.3), sorted; API keys with '*' hold every permission that is not session-only, other keys none.
+             * @description Held permissions, sorted; API keys with '*' hold every permission that is not session-only, other keys none.
              */
             permissions: string[];
             principal_type: components["schemas"]["PrincipalType"];
@@ -18573,7 +18568,7 @@ export interface components {
         };
         /**
          * MemoryContext
-         * @description The prompt block a call would inject (specs/20 §2.4), empty when there is nothing to say.
+         * @description The prompt block a call would inject, empty when there is nothing to say.
          * @example {
          *       "context": "## What you remember about this person\nSummary: Dana runs a bakery."
          *     }
@@ -18742,7 +18737,7 @@ export interface components {
         };
         /**
          * MessageView
-         * @description The §9 Message object; ``media_urls`` are signed (``s3://`` values presigned for one hour).
+         * @description The Message object; ``media_urls`` are signed (``s3://`` values presigned for one hour).
          * @example {
          *       "body": "Hi Dana, can you confirm your table for 7 pm tomorrow?",
          *       "created_at": "2026-11-15T09:30:00.000Z",
@@ -18832,7 +18827,7 @@ export interface components {
         ModelName: string;
         /**
          * ModelOptions
-         * @description Per-node model options; ``None`` inherits global/call/org/platform values (§13).
+         * @description Per-node model options; ``None`` inherits global/call/org/platform values.
          */
         ModelOptions: {
             /**
@@ -19004,7 +18999,7 @@ export interface components {
             phone_numbers?: components["schemas"]["RawNumber"][];
             /**
              * Strategy
-             * @description How a call picks its caller ID among the members (specs/16 §6.3).
+             * @description How a call picks its caller ID among the members.
              * @default round_robin
              * @enum {string}
              */
@@ -19154,7 +19149,7 @@ export interface components {
             name?: components["schemas"]["PoolName"];
             /**
              * Strategy
-             * @description How a call picks its caller ID among the members (specs/16 §6.3).
+             * @description How a call picks its caller ID among the members.
              * @default round_robin
              * @enum {string}
              */
@@ -19203,8 +19198,7 @@ export interface components {
         };
         /**
          * NumberPurchaseRequest
-         * @description ``POST /numbers/purchase`` body (specs/16 §3). Every key not listed here is an InboundConfig field
-         *     (§4) configuring the number at purchase; the service validates them together.
+         * @description ``POST /numbers/purchase`` body. Every key not listed here is an InboundConfig field configuring the number at purchase; the service validates them together.
          * @example {
          *       "area_code": "415",
          *       "label": "Support line",
@@ -19978,7 +19972,7 @@ export interface components {
             recording_retention_days: number;
             /** Retention Days */
             retention_days: number;
-            /** @description Every org setting, defaults filled (specs/04 §7). */
+            /** @description Every org setting, defaults filled. */
             settings: components["schemas"]["OrgSettings"];
             /** Slug */
             slug: string;
@@ -20910,7 +20904,7 @@ export interface components {
         };
         /**
          * Pagination
-         * @description Where the next page starts (specs/31-error-catalog.md §2).
+         * @description Where the next page starts.
          */
         Pagination: {
             /**
@@ -20946,7 +20940,7 @@ export interface components {
             description?: string | null;
             /**
              * Edges
-             * @description Every edge of the graph (specs/11 §3.3); replaces the stored array.
+             * @description Every edge of the graph; replaces the stored array.
              */
             edges?: {
                 [key: string]: components["schemas"]["JsonValue"];
@@ -20958,7 +20952,7 @@ export interface components {
             folder_id?: string | null;
             /**
              * Global Config
-             * @description Graph-wide settings (specs/11 §3.4); replaces the stored object.
+             * @description Graph-wide settings; replaces the stored object.
              */
             global_config?: {
                 [key: string]: components["schemas"]["JsonValue"];
@@ -20970,7 +20964,7 @@ export interface components {
             name: string;
             /**
              * Nodes
-             * @description Every node of the graph (specs/11 §3.1); replaces the stored array.
+             * @description Every node of the graph; replaces the stored array.
              */
             nodes?: {
                 [key: string]: components["schemas"]["JsonValue"];
@@ -21202,7 +21196,7 @@ export interface components {
         };
         /**
          * PathwayLog
-         * @description One assistant turn of a pathway call (specs/11 §12); every key present, `null` when not applicable.
+         * @description One assistant turn of a pathway call; every key present, `null` when not applicable.
          */
         PathwayLog: {
             /**
@@ -21254,7 +21248,7 @@ export interface components {
         };
         /**
          * PathwayNodeData
-         * @description Every ``data`` field of §3.1 with its default.
+         * @description Every ``data`` field with its default.
          */
         PathwayNodeData: {
             /**
@@ -21399,7 +21393,7 @@ export interface components {
             description?: string | null;
             /**
              * Edges
-             * @description Every edge of the graph (specs/11 §3.3); replaces the stored array.
+             * @description Every edge of the graph; replaces the stored array.
              */
             edges?: {
                 [key: string]: components["schemas"]["JsonValue"];
@@ -21416,7 +21410,7 @@ export interface components {
             folder_id?: string | null;
             /**
              * Global Config
-             * @description Graph-wide settings (specs/11 §3.4); replaces the stored object.
+             * @description Graph-wide settings; replaces the stored object.
              */
             global_config?: {
                 [key: string]: components["schemas"]["JsonValue"];
@@ -21428,7 +21422,7 @@ export interface components {
             name?: string | null;
             /**
              * Nodes
-             * @description Every node of the graph (specs/11 §3.1); replaces the stored array.
+             * @description Every node of the graph; replaces the stored array.
              */
             nodes?: {
                 [key: string]: components["schemas"]["JsonValue"];
@@ -21483,14 +21477,14 @@ export interface components {
         PathwayValidate: {
             /**
              * Edges
-             * @description Every edge of the graph (specs/11 §3.3); replaces the stored array.
+             * @description Every edge of the graph; replaces the stored array.
              */
             edges?: {
                 [key: string]: components["schemas"]["JsonValue"];
             }[] | null;
             /**
              * Global Config
-             * @description Graph-wide settings (specs/11 §3.4); replaces the stored object.
+             * @description Graph-wide settings; replaces the stored object.
              */
             global_config?: {
                 [key: string]: components["schemas"]["JsonValue"];
@@ -21504,7 +21498,7 @@ export interface components {
             mode?: "save" | "publish";
             /**
              * Nodes
-             * @description Every node of the graph (specs/11 §3.1); replaces the stored array.
+             * @description Every node of the graph; replaces the stored array.
              */
             nodes?: {
                 [key: string]: components["schemas"]["JsonValue"];
@@ -21625,7 +21619,7 @@ export interface components {
         PersonaCreate: {
             /**
              * Config
-             * @description A PersonaConfig object (specs/20 §3.1): `name` and `runner` are required.
+             * @description A PersonaConfig object: `name` and `runner` are required.
              */
             config: {
                 [key: string]: unknown;
@@ -21784,7 +21778,7 @@ export interface components {
         PersonaUpdate: {
             /**
              * Config
-             * @description A PersonaConfig object (specs/20 §3.1): `name` and `runner` are required.
+             * @description A PersonaConfig object: `name` and `runner` are required.
              */
             config?: {
                 [key: string]: unknown;
@@ -21984,7 +21978,7 @@ export interface components {
         };
         /**
          * PressButtonConfig
-         * @description Press Button node config (§3.2.5): ``w`` = 0.5 s pause, ``W`` = 1 s.
+         * @description Press Button node config: ``w`` = 0.5 s pause, ``W`` = 1 s.
          */
         PressButtonConfig: {
             /** Digits */
@@ -22123,7 +22117,7 @@ export interface components {
             environment?: "production" | "staging";
             /**
              * Run Regression
-             * @description Run the regression suite before publishing (specs/12 §4 step 2); false never skips a suite whose run_on_publish is set.
+             * @description Run the regression suite before publishing; false never skips a suite whose run_on_publish is set.
              */
             run_regression?: boolean | null;
             /**
@@ -22136,7 +22130,7 @@ export interface components {
          * Published
          * @description ``POST /v1/pathway/{pathway_id}/publish`` result: ``success`` when the version is published, or
          *     ``pending_regression`` while a blocking regression run gates it (``published_version`` null until the
-         *     worker publishes; specs/12 §4 Decision P07-T11e2).
+         *     worker publishes).
          * @example {
          *       "draft_version": 5,
          *       "environment": "production",
@@ -22235,7 +22229,7 @@ export interface components {
         };
         /**
          * RedactionSettings
-         * @description Real-time PII/PCI redaction (specs/23-guardrails-and-compliance.md §6).
+         * @description Real-time PII/PCI redaction.
          */
         RedactionSettings: {
             /**
@@ -22315,7 +22309,7 @@ export interface components {
         };
         /**
          * RegressionSettings
-         * @description A pathway's regression suite settings (specs/12 §9; Decision P07-T11e1 there): whether a publish runs
+         * @description A pathway's regression suite settings: whether a publish runs
          *     the suite, whether a failing suite blocks it, whether the suite adds simulations, and the scenarios those
          *     simulations play (one conversation each).
          */
@@ -22419,7 +22413,7 @@ export interface components {
         };
         /**
          * RetrievalHitView
-         * @description One search result (specs/14 §7 ``RetrievalHit``), best first by reciprocal-rank-fusion ``score``.
+         * @description One search result, best first by reciprocal-rank-fusion ``score``.
          * @example {
          *       "chunk_id": "0192f3a4-5b6c-7d8e-9f01-23456789abcf",
          *       "content": "Hold the power button for ten seconds to reset the device.",
@@ -22461,7 +22455,7 @@ export interface components {
         RetryOutcome: "no_answer" | "busy" | "voicemail" | "failed";
         /**
          * RetryPolicy
-         * @description Retries of a batch item by call outcome (§3).
+         * @description Retries of a batch item by call outcome.
          */
         RetryPolicy: {
             /**
@@ -22660,7 +22654,7 @@ export interface components {
             pathway_id: string;
             /**
              * Publish
-             * @description The publish a regression run belongs to and its outcome (specs/12 §4).
+             * @description The publish a regression run belongs to and its outcome.
              */
             publish?: {
                 [key: string]: components["schemas"]["JsonValue"];
@@ -22763,7 +22757,7 @@ export interface components {
             pathway_id: string;
             /**
              * Publish
-             * @description The publish a regression run belongs to and its outcome (specs/12 §4).
+             * @description The publish a regression run belongs to and its outcome.
              */
             publish?: {
                 [key: string]: components["schemas"]["JsonValue"];
@@ -22900,7 +22894,7 @@ export interface components {
         };
         /**
          * SchedulingConfig
-         * @description Scheduling node config (§3.2.7).
+         * @description Scheduling node config.
          */
         SchedulingConfig: {
             /**
@@ -22960,8 +22954,7 @@ export interface components {
         SchemaName: string;
         /**
          * SecureInputConfig
-         * @description ``secureInput``: a secure keypad capture after the node's reply (specs/23 §6.4, Decision P12-T07d2b
-         *     under specs/11 §3.2.1). ``name`` is the vault key read as ``{{secure.<name>}}``.
+         * @description ``secureInput``: a secure keypad capture after the node's reply. ``name`` is the vault key read as ``{{secure.<name>}}``.
          */
         SecureInputConfig: {
             /**
@@ -22982,7 +22975,7 @@ export interface components {
         SemverText: string;
         /**
          * SendCallRequest
-         * @description The full Send Call body: runner selection (§3.1) and the destination on top of `CallParameters`.
+         * @description The full Send Call body: runner selection and the destination on top of `CallParameters`.
          * @example {
          *       "first_sentence": "Hi {{name}}, this is Maya from Bella Pasta.",
          *       "max_duration": 5,
@@ -23224,7 +23217,7 @@ export interface components {
             knowledge_base_ids?: string[];
             /**
              * Language
-             * @description STT/TTS language code (specs/08 §5).
+             * @description STT/TTS language code.
              * @default babel-en
              * @example en-US
              */
@@ -24064,7 +24057,7 @@ export interface components {
         SmsChannel: "sms" | "mms" | "imessage" | "rcs";
         /**
          * SmsConfig
-         * @description SMS node config (§3.2.4); ``from_`` ``None`` = the call's agent number.
+         * @description SMS node config; ``from_`` ``None`` = the call's agent number.
          */
         SmsConfig: {
             /**
@@ -24139,7 +24132,7 @@ export interface components {
         };
         /**
          * SmsSendRequest
-         * @description The ``POST /v1/sms/send`` body (§2). ``start_node_id`` and ``pathway_version`` without ``pathway_id``
+         * @description The ``POST /v1/sms/send`` body. ``start_node_id`` and ``pathway_version`` without ``pathway_id``
          *     are ignored; ``content_sid`` is an alias of ``template_id`` (read :attr:`template`). The runner rule is
          *     :meth:`runner_problem`, checked by the API (``RUNNER_CONFLICT``), not by validation.
          * @example {
@@ -24241,7 +24234,7 @@ export interface components {
         };
         /**
          * SmsSettings
-         * @description Outbound SMS encoding (specs/21-messaging-sms.md).
+         * @description Outbound SMS encoding.
          */
         SmsSettings: {
             /**
@@ -25195,8 +25188,7 @@ export interface components {
         TollfreeUseCase: "2FA" | "App Notifications" | "Appointments" | "Auctions" | "Auto Repair Services" | "Bank Transfers" | "Billing" | "Booking Confirmations" | "Business Updates" | "COVID-19 Alerts" | "Career Training" | "Chatbot" | "Conversational / Alerts" | "Courier Services & Deliveries" | "Emergency Alerts" | "Events & Planning" | "Financial Services" | "Fraud Alerts" | "Fundraising" | "General Marketing" | "General School Updates" | "HR / Staffing" | "Healthcare Alerts" | "Housing Community Updates" | "Insurance Services" | "Job Dispatch" | "Legal Services" | "Mixed" | "Motivational Reminders" | "Notary Notifications" | "Order Notifications" | "Political" | "Public Works" | "Real Estate Services" | "Religious Services" | "Repair and Diagnostics Alerts" | "Rewards Program" | "Surveys" | "System Alerts" | "Voting Reminders" | "Waitlist Alerts" | "Webinar Reminders" | "Workshop Alerts";
         /**
          * TollfreeVerificationRequest
-         * @description ``POST /v1/sms/tollfree_verifications``: the Telnyx toll-free verification fields in snake_case
-         *     (specs/21 §7). ``webhookUrl`` (the platform polls) and ``campaignVerifyAuthorizationToken`` (political
+         * @description ``POST /v1/sms/tollfree_verifications``: the Telnyx toll-free verification fields in snake_case. ``webhookUrl`` (the platform polls) and ``campaignVerifyAuthorizationToken`` (political
          *     messaging is out of scope) are not exposed.
          * @example {
          *       "additional_information": "Messages are sent only to existing patients.",
@@ -25287,7 +25279,7 @@ export interface components {
         };
         /**
          * ToolCreate
-         * @description ``POST /v1/tools``: a tool definition (specs/13 §2).
+         * @description ``POST /v1/tools``: a tool definition.
          * @example {
          *       "body": {
          *         "caller": "{{from}}",
@@ -26100,7 +26092,7 @@ export interface components {
         };
         /**
          * TransferConfig
-         * @description Transfer Call node config (§3.2.2).
+         * @description Transfer Call node config.
          */
         TransferConfig: {
             /**
@@ -26157,7 +26149,7 @@ export interface components {
         };
         /**
          * TransferPathwayConfig
-         * @description Transfer Pathway node config (§3.2.6); ``node_id`` ``None`` = the target's start node.
+         * @description Transfer Pathway node config; ``node_id`` ``None`` = the target's start node.
          */
         TransferPathwayConfig: {
             /**
@@ -26571,7 +26563,7 @@ export interface components {
         UseCase: "MIXED" | "MARKETING" | "CUSTOMER_CARE" | "ACCOUNT_NOTIFICATION" | "2FA" | "DELIVERY_NOTIFICATION" | "LOW_VOLUME";
         /**
          * ValidationView
-         * @description The validation result (specs/11 §11): ``valid`` is false only when an error-severity issue exists.
+         * @description The validation result: ``valid`` is false only when an error-severity issue exists.
          * @example {
          *       "errors": [],
          *       "valid": true,
@@ -27089,7 +27081,7 @@ export interface components {
         /**
          * VoicePreviewRequest
          * @description ``POST /v1/voices/{voice_id}/sample``: the text to speak, optional settings over the org's effective
-         *     settings of the voice, and the audio format (specs/15 §3.6).
+         *     settings of the voice, and the audio format.
          * @example {
          *       "output_format": "mp3_44100_128",
          *       "text": "Hello! This is a preview of my voice."
@@ -27216,7 +27208,7 @@ export interface components {
         };
         /**
          * VoiceSampleView
-         * @description One stored sample of a cloned voice (specs/15 §3.3, Decision P09-T03c).
+         * @description One stored sample of a cloned voice.
          * @example {
          *       "created_at": "2026-11-10T09:15:00Z",
          *       "duration_ms": 20000,
@@ -27322,7 +27314,7 @@ export interface components {
         };
         /**
          * VoiceSettingsPatch
-         * @description Per-call overrides of a voice's stored settings (specs/05 §3.2): only the sent keys apply.
+         * @description Per-call overrides of a voice's stored settings: only the sent keys apply.
          */
         VoiceSettingsPatch: {
             /** Similarity Boost */
@@ -27358,7 +27350,7 @@ export interface components {
         };
         /**
          * VoiceSettingsView
-         * @description The org's effective settings of a voice and where they come from (specs/15 §5).
+         * @description The org's effective settings of a voice and where they come from.
          * @example {
          *       "settings": {
          *         "similarity_boost": 0.75,
@@ -27465,7 +27457,7 @@ export interface components {
         };
         /**
          * VoiceView
-         * @description A voice the org sees: a public platform voice or one of its own (specs/15 §3.1).
+         * @description A voice the org sees: a public platform voice or one of its own.
          * @example {
          *       "accent": "american",
          *       "age": "young",
@@ -27660,7 +27652,7 @@ export interface components {
         };
         /**
          * WaitForResponseConfig
-         * @description Wait for Response node config (§3.2.9).
+         * @description Wait for Response node config.
          */
         WaitForResponseConfig: {
             /**
@@ -27694,7 +27686,7 @@ export interface components {
         };
         /**
          * WarmTransfer
-         * @description Warm transfer settings (§3.2.2 ``warm``).
+         * @description Warm transfer settings.
          */
         WarmTransfer: {
             /**
@@ -27797,7 +27789,7 @@ export interface components {
             attempt: number;
             /**
              * Error
-             * @description Delivery error code (specs/19 §8), `null` on success.
+             * @description Delivery error code, `null` on success.
              */
             error: string | null;
             /**
@@ -27813,7 +27805,7 @@ export interface components {
         };
         /**
          * WebhookConfig
-         * @description Webhook node config (§3.2.1).
+         * @description Webhook node config.
          */
         WebhookConfig: {
             /** @default null */
@@ -28193,7 +28185,7 @@ export interface components {
         };
         /**
          * WebhookEventType
-         * @description One event type an endpoint can subscribe to (specs/19 §2).
+         * @description One event type an endpoint can subscribe to.
          * @example {
          *       "category": "call",
          *       "stream": "calls",
@@ -28252,7 +28244,7 @@ export interface components {
         WebhookTestResult: {
             /**
              * Error
-             * @description Delivery error code (specs/19 §8), `null` on success.
+             * @description Delivery error code, `null` on success.
              */
             error: string | null;
             /** Event Id */
@@ -28514,7 +28506,7 @@ export interface components {
         };
         /**
          * WidgetConfig
-         * @description ``widgets.config`` (specs/22 §3).
+         * @description ``widgets.config``.
          */
         WidgetConfig: {
             /** Avatar Url */
@@ -28621,7 +28613,7 @@ export interface components {
             agent_prompt?: components["schemas"]["AgentPrompt"] | null;
             /** @description Hostnames (optional leading `*.` wildcard) whose pages may embed the widget; an empty list denies every origin in production and allows `localhost` locally. Stored lowercased without repeats. */
             allowed_domains?: components["schemas"]["AllowedDomains"];
-            /** @description A WidgetConfig (specs/22 §3); a sent config replaces the stored one whole. */
+            /** @description A WidgetConfig; a sent config replaces the stored one whole. */
             config?: components["schemas"]["WidgetConfig"];
             /**
              * Messages Per Minute
@@ -28679,7 +28671,7 @@ export interface components {
         };
         /**
          * WidgetEmbedCode
-         * @description The script tag of a widget with the Subresource Integrity hashes of its assets (specs/22 §4).
+         * @description The script tag of a widget with the Subresource Integrity hashes of its assets.
          * @example {
          *       "html": "<script src=\"https://api.callmodal.com/widget/v1/widget.js\" data-widget-key=\"wgt_4kXq9ZfB2mR7tLw1nP8sV3cY6hD\" integrity=\"sha384-oqVuAfXRKap7fdgcCY5uykM6+R9GqQ8K/uxy9rx7HNQlGYl1kPzQho1wx4JwY8wC\" crossorigin=\"anonymous\" async></script>",
          *       "integrity": "sha384-oqVuAfXRKap7fdgcCY5uykM6+R9GqQ8K/uxy9rx7HNQlGYl1kPzQho1wx4JwY8wC",
@@ -28714,7 +28706,7 @@ export interface components {
         };
         /**
          * WidgetIdentitySecret
-         * @description A new identity secret, shown only in this response (specs/22 §5.3).
+         * @description A new identity secret, shown only in this response.
          * @example {
          *       "identity_secret": "wis_ExampleIdentitySecretDoNotUse000000000",
          *       "widget_id": "0192f3a4-5b6c-7d8e-9f01-23456789abcd"
@@ -28745,7 +28737,7 @@ export interface components {
         WidgetMessageCreate: {
             /**
              * Metadata
-             * @description Unsigned visitor data, stored as thread metadata only (§5.3).
+             * @description Unsigned visitor data, stored as thread metadata only.
              */
             metadata?: {
                 [key: string]: components["schemas"]["JsonValue"];
@@ -28850,7 +28842,7 @@ export interface components {
             public_key: string;
             /**
              * User Token
-             * @description HS256 JWT the host page signed with the widget identity secret (§5.3).
+             * @description HS256 JWT the host page signed with the widget identity secret.
              */
             user_token?: string | null;
             /**
@@ -28900,7 +28892,7 @@ export interface components {
         };
         /**
          * WidgetTheme
-         * @description Colours, font, and corner radius of the widget (specs/22 §3).
+         * @description Colours, font, and corner radius of the widget.
          */
         WidgetTheme: {
             /**
@@ -29201,7 +29193,7 @@ export interface components {
             agent_prompt?: components["schemas"]["AgentPrompt"] | null;
             /** @description Hostnames (optional leading `*.` wildcard) whose pages may embed the widget; an empty list denies every origin in production and allows `localhost` locally. Stored lowercased without repeats. */
             allowed_domains?: components["schemas"]["AllowedDomains"] | null;
-            /** @description A WidgetConfig (specs/22 §3); a sent config replaces the stored one whole. */
+            /** @description A WidgetConfig; a sent config replaces the stored one whole. */
             config?: components["schemas"]["WidgetConfig"] | null;
             /**
              * Messages Per Minute
@@ -29273,7 +29265,7 @@ export interface components {
             created_at: string;
             /**
              * Identity Secret Set
-             * @description Whether an identity secret exists (specs/22 §5.3).
+             * @description Whether an identity secret exists.
              */
             identity_secret_set: boolean;
             /** Messages Per Minute */
@@ -31842,7 +31834,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                /** @description Selects the org's BYO Telnyx account (specs/05 §2). */
+                /** @description Selects the org's BYO Telnyx account. */
                 encrypted_key?: string | null;
             };
             path?: never;
@@ -42297,7 +42289,7 @@ export interface operations {
                  *     }
                  */
                 "multipart/form-data": {
-                    /** @description Samples added to the voice's set (§4 rules); the set holds at most 25 samples of 5-600 s in total. */
+                    /** @description Samples added to the voice's set; the set holds at most 25 samples of 5-600 s in total. */
                     files: string[];
                     /** @default false */
                     remove_background_noise?: boolean;

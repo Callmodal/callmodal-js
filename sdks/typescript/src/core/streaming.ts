@@ -1,5 +1,5 @@
 /**
- * Server-sent events (specs/19 §9) with `Last-Event-ID` resume (specs/26 §3, §2.2).
+ * Server-sent events with `Last-Event-ID` resume.
  *
  * `SSEDecoder` follows the WHATWG event-stream parsing rules: lines end in CRLF, LF or CR (also when split across
  * chunks); `:` lines are comments; `data` lines join with `\n`; a blank line dispatches; an event left unterminated

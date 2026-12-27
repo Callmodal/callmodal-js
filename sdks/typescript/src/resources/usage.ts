@@ -1,4 +1,4 @@
-/** `client.usage` (tag Usage): metered usage of the org, grouped by meter or by call attributes (specs/22). */
+/** `client.usage` (tag Usage): metered usage of the org, grouped by meter or by call attributes. */
 import { defineOperations } from "../core/operations.js";
 import type { RequestOptions } from "../core/request.js";
 import { APIResource } from "./base.js";

@@ -1,6 +1,5 @@
 /**
- * Sub-namespaces of `client.pathways` (tag Pathways): `folders`, `versions`, `tests`, `simulations`, `templates` and `builder`
- * (specs/08, specs/09).
+ * Sub-namespaces of `client.pathways` (tag Pathways): `folders`, `versions`, `tests`, `simulations`, `templates` and `builder`.
  */
 import type { RequestOptions } from "../core/request.js";
 import { APIResource, pathOf } from "./base.js";

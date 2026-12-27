@@ -1,5 +1,5 @@
 /**
- * A stand-in for `window.CallModalWidget` that behaves like apps/widget where this package depends on it: one widget
+ * A stand-in for `window.CallModalWidget` that behaves like the real widget where this package depends on it: one widget
  * per page, events that outlive it, `ready` before the socket is open, synchronous `getUserMedia` in `startVoice`,
  * captions drawn in an open shadow root and sent as `caption` events, and `setMuted` with `mute_change`. With
  * `page.older` it is a build from before `caption`, `setMuted` and `mute_change`.

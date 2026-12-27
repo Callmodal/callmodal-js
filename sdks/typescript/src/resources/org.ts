@@ -1,6 +1,6 @@
 /**
  * `client.org` (tag Org): the caller's identity and org, plus its LLM provider, members, invitations, secrets,
- * settings, SSO connection, and sub-accounts (compat `/v1/orgs`, legacy bodies) as sub-resources (specs/04).
+ * settings, SSO connection, and sub-accounts (compat `/v1/orgs`, legacy bodies) as sub-resources.
  */
 import { defineOperations } from "../core/operations.js";
 import type { RequestOptions } from "../core/request.js";

@@ -1,4 +1,4 @@
-// Shared ESLint flat config for every TypeScript workspace package (specs/02 §4).
+// Shared ESLint flat config for every TypeScript workspace package.
 // Usage in a package `eslint.config.mjs`:
 //   export default base({ tsconfigRootDir: import.meta.dirname, react: true });
 import js from "@eslint/js";

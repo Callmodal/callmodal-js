@@ -1,5 +1,5 @@
 /**
- * `client.apiKeys` (tag API Keys): the org's API keys — list, create, rename, revoke, roll (specs/04 §3) — and
+ * `client.apiKeys` (tag API Keys): the org's API keys — list, create, rename, revoke, roll — and
  * agent onboarding key requests under `client.apiKeys.agentOnboarding` (approved by a human by email).
  */
 import { defineOperations } from "../core/operations.js";

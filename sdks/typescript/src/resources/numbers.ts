@@ -1,7 +1,7 @@
 /**
  * `client.numbers` (tags Numbers, Inbound): number search and purchase, number pools under `client.numbers.pools`,
  * SIP trunks under `client.numbers.sipTrunks`, and the org's inbound numbers with their call and SMS configuration
- * under `client.numbers.inbound` (specs/16).
+ * under `client.numbers.inbound`.
  */
 import { defineOperations } from "../core/operations.js";
 import type { PagePromise } from "../core/pagination.js";
@@ -52,7 +52,7 @@ const INBOUND = "/v1/inbound/{phone_number}";
 const TRUNKS = "/v1/sip_trunks";
 const TRUNK = "/v1/sip_trunks/{trunk_id}";
 
-/** `client.numbers.pools`: number pools that rotate caller IDs (specs/16 §6). */
+/** `client.numbers.pools`: number pools that rotate caller IDs. */
 export class NumberPoolsResource extends APIResource {
   /** `GET /v1/number_pools`: every pool, page after page. */
   list(
@@ -109,7 +109,7 @@ export class NumberPoolsResource extends APIResource {
   }
 }
 
-/** `client.numbers.inbound`: the org's numbers and what answers them (specs/16 §5). */
+/** `client.numbers.inbound`: the org's numbers and what answers them. */
 export class InboundNumbersResource extends APIResource {
   /** `GET /v1/inbound`: the org's numbers (`limit`, `label`, `capability`). */
   list(

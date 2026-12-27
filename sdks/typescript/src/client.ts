@@ -1,5 +1,5 @@
 /**
- * `CallModalClient` (specs/26 §3): option resolution and the resource namespaces. Requests go through the shared
+ * `CallModalClient`: option resolution and the resource namespaces. Requests go through the shared
  * `Transport` (authentication headers, timeouts, retries, idempotency keys); resource classes mirror the Python SDK
  * tree in camelCase.
  */

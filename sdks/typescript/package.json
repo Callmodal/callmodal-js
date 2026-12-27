@@ -1,6 +1,6 @@
 {
   "name": "@callmodal/sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Official TypeScript and JavaScript client for the CallModal voice AI API: calls, batches, Conversational Pathways, agents, knowledge bases, numbers, SMS, webhooks and more",
   "keywords": [
     "callmodal",

@@ -17,7 +17,7 @@ import type { Transport } from "../core/transport.js";
 
 /** Options of the requests that may pick the org's BYO Telnyx account (calls, number purchases). */
 export interface EncryptedKeyOptions extends RequestOptions {
-  /** Selects the org's BYO Telnyx account (header `encrypted_key`, specs/05 §2). */
+  /** Selects the org's BYO Telnyx account (header `encrypted_key`). */
   encryptedKey?: string | undefined;
 }
 

@@ -1,7 +1,7 @@
 /**
  * `client.analysis` (tags Dispositions, Citations, Evals): the post-call analysis configuration — disposition tags
  * under `client.analysis.dispositions`, citation schemas under `client.analysis.citationSchemas`, and eval setups and
- * runs under `client.analysis.evals` (specs/21).
+ * runs under `client.analysis.evals`.
  */
 import { defineOperations } from "../core/operations.js";
 import type { PagePromise } from "../core/pagination.js";

@@ -1,5 +1,5 @@
 {
-  "description": "Shared webhook signature vectors (specs/19 \u00a78 and \u00a711, specs/26 \u00a78): the server signer (cm_events.webhook_signing) and every SDK verifier must agree on them. `secrets` lists the active secrets, current first; `body` is the exact signed UTF-8 text.",
+  "description": "Shared webhook signature vectors: the server signer (cm_events.webhook_signing) and every SDK verifier must agree on them. `secrets` lists the active secrets, current first; `body` is the exact signed UTF-8 text.",
   "vectors": [
     {
       "name": "single_secret",

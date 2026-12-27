@@ -1,6 +1,6 @@
 /**
  * `client.memory` and `client.contacts` (tag Memory): per-contact memories shared by calls, SMS, and widget threads —
- * facts, open items, summaries, and their change history — and the contacts they belong to (specs/20).
+ * facts, open items, summaries, and their change history — and the contacts they belong to.
  */
 import { defineOperations } from "../core/operations.js";
 import type { PagePromise } from "../core/pagination.js";
