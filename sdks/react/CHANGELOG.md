@@ -1,8 +1,9 @@
 # Changelog
 
-## 0.1.1 (unreleased)
+## 0.1.1 (2026-12-28)
 
-- Project links point to the public repository, `github.com/Callmodal/callmodal-js`.
+- Corrected the project links, which in 0.1.0 named the wrong repository (`callmodal-react`): they now point to
+  `github.com/Callmodal/callmodal-js`. The code is the same as in 0.1.0.
 
 ## 0.1.0 (2026-12-26)
 

@@ -1,9 +1,10 @@
 # Changelog
 
-## 0.1.1 (unreleased)
+## 0.1.1 (2026-12-28)
 
 - The SDK covers all 340 operations of the public API; 0.1.0 covered 322. New: WhatsApp messages and SIP trunks.
-- Project links point to the public repository, `github.com/Callmodal/callmodal-js`.
+- Corrected the project links, which in 0.1.0 named the wrong repository (`callmodal-typescript`): they now point to
+  `github.com/Callmodal/callmodal-js`.
 
 ## 0.1.0 (2026-12-26)
 
